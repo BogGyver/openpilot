@@ -65,6 +65,12 @@ class LongitudinalPlanner:
     self.read_param()
     self.personality = log.LongitudinalPersonality.standard
 
+    # 0.10.3: New output fields
+    self.allow_throttle = True
+    self.output_a_target = 0.0
+    self.output_should_stop = False
+    self.prev_accel_clip = [ACCEL_MIN, ACCEL_MAX]
+
   def read_param(self):
     try:
       self.personality = int(self.params.get('LongitudinalPersonality'))
@@ -151,6 +157,11 @@ class LongitudinalPlanner:
     self.a_desired = float(interp(DT_MDL, ModelConstants.T_IDXS[:CONTROL_N], self.a_desired_trajectory))
     self.v_desired_filter.x = self.v_desired_filter.x + DT_MDL * (self.a_desired + a_prev) / 2.0
 
+    # 0.10.3: Compute new output values
+    self.output_a_target = self.a_desired_trajectory[0] if len(self.a_desired_trajectory) > 0 else 0.0
+    self.output_should_stop = sm['carState'].standstill and self.v_desired_trajectory[0] < 0.1
+    self.allow_throttle = True  # Can be refined based on model predictions
+
   def publish(self, sm, pm):
     plan_send = messaging.new_message('longitudinalPlan')
 
@@ -170,5 +181,11 @@ class LongitudinalPlanner:
 
     longitudinalPlan.solverExecutionTime = self.mpc.solve_time
     longitudinalPlan.personality = self.personality
+
+    # 0.10.3: New control output fields
+    longitudinalPlan.aTarget = float(self.output_a_target)
+    longitudinalPlan.shouldStop = bool(self.output_should_stop)
+    longitudinalPlan.allowBrake = True
+    longitudinalPlan.allowThrottle = bool(self.allow_throttle)
 
     pm.send('longitudinalPlan', plan_send)

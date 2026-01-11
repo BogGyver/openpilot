@@ -91,3 +91,7 @@ build/
 
 poetry.toml
 Pipfile
+
+# Porting documentation and reference (internal only)
+taskguide/
+openpilot-0.10.3/

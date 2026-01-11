@@ -1012,6 +1012,12 @@ struct LongitudinalPlan @0xe00b5b3eba12876c {
   speeds @33 :List(Float32);
   jerks @34 :List(Float32);
 
+  # 0.10.3: New control output fields
+  aTarget @37 :Float32;
+  shouldStop @38 :Bool;
+  allowThrottle @39 :Bool;
+  allowBrake @40 :Bool;
+
   solverExecutionTime @35 :Float32;
   personality @36 :LongitudinalPersonality;
 
@@ -1061,6 +1067,75 @@ struct UiPlan {
   frameId @2 :UInt32;
   position @0 :XYZTData;
   accel @1 :List(Float32);
+}
+
+# 0.10.3: New driver assistance struct for LDW
+struct DriverAssistance {
+  # Lane Departure Warnings
+  leftLaneDeparture @0 :Bool;
+  rightLaneDeparture @1 :Bool;
+  # FCW, AEB, etc. will go here
+}
+
+# 0.10.3: New live delay calibration data
+struct LiveDelayData {
+  lateralDelay @0 :Float32;
+  validBlocks @1 :Int32;
+  status @2 :Status;
+
+  lateralDelayEstimate @3 :Float32;
+  lateralDelayEstimateStd @5 :Float32;
+  points @4 :List(Float32);
+  calPerc @6 :Int8;
+
+  enum Status {
+    unestimated @0;
+    estimated @1;
+    invalid @2;
+  }
+}
+
+# 0.10.3: New selfdrive state - high level system state
+struct SelfdriveState {
+  # high level system state
+  state @0 :OpenpilotState;
+  enabled @1 :Bool;
+  active @2 :Bool;
+  engageable @9 :Bool;  # can OP be engaged?
+
+  # UI alerts
+  alertText1 @3 :Text;
+  alertText2 @4 :Text;
+  alertStatus @5 :AlertStatus;
+  alertSize @6 :AlertSize;
+  alertType @7 :Text;
+  alertSound @8 :Car.CarControl.HUDControl.AudibleAlert;
+  alertHudVisual @12 :Car.CarControl.HUDControl.VisualAlert;
+
+  # configurable driving settings
+  experimentalMode @10 :Bool;
+  personality @11 :LongitudinalPersonality;
+
+  enum OpenpilotState @0x8673126ab37607c8 {
+    disabled @0;
+    preEnabled @1;
+    enabled @2;
+    softDisabling @3;
+    overriding @4;  # superset of overriding with steering or accelerator
+  }
+
+  enum AlertStatus @0xd2233ff40fffa0ac {
+    normal @0;
+    userPrompt @1;
+    critical @2;
+  }
+
+  enum AlertSize @0xc6f687fe1134b745 {
+    none @0;
+    small @1;
+    mid @2;
+    full @3;
+  }
 }
 
 struct LateralPlan @0xe1e9318e2ae8b51e {
@@ -2194,6 +2269,7 @@ struct Event {
     gpsNMEA @3 :GPSNMEAData;
     can @5 :List(CanData);
     controlsState @7 :ControlsState;
+    selfdriveState @128 :SelfdriveState;  # 0.10.3: new
     gyroscope @99 :SensorEventData;
     gyroscope2 @100 :SensorEventData;
     accelerometer @98 :SensorEventData;
@@ -2210,7 +2286,9 @@ struct Event {
     liveCalibration @19 :LiveCalibrationData;
     carState @22 :Car.CarState;
     carControl @23 :Car.CarControl;
+    carOutput @129 :Car.CarOutput;  # 0.10.3: new
     longitudinalPlan @24 :LongitudinalPlan;
+    driverAssistance @130 :DriverAssistance;  # 0.10.3: new (LDW)
     lateralPlan @64 :LateralPlan;
     uiPlan @106 :UiPlan;
     ubloxGnss @34 :UbloxGnss;
@@ -2222,6 +2300,7 @@ struct Event {
     gnssMeasurements @91 :GnssMeasurements;
     liveParameters @61 :LiveParametersData;
     liveTorqueParameters @94 :LiveTorqueParametersData;
+    liveDelay @131 :LiveDelayData;  # 0.10.3: new
     cameraOdometry @63 :CameraOdometry;
     thumbnail @66: Thumbnail;
     onroadEvents @68: List(Car.CarEvent);

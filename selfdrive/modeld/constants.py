@@ -13,15 +13,24 @@ class ModelConstants:
   META_T_IDXS = [2., 4., 6., 8., 10.]
 
   # model inputs constants
-  MODEL_FREQ = 20
+  # 0.10.3: Updated model input constants
+  N_FRAMES = 2
+  MODEL_RUN_FREQ = 20  # Hz - renamed from MODEL_FREQ
+  MODEL_CONTEXT_FREQ = 5  # Hz - "model_trained_fps"
+  MODEL_FREQ = MODEL_RUN_FREQ  # Backwards compatibility
+
   FEATURE_LEN = 512
-  HISTORY_BUFFER_LEN = 99
+  HISTORY_BUFFER_LEN = 99  # kept for backwards compatibility
   DESIRE_LEN = 8
   TRAFFIC_CONVENTION_LEN = 2
-  NAV_FEATURE_LEN = 256
-  NAV_INSTRUCTION_LEN = 150
-  DRIVING_STYLE_LEN = 12
+  NAV_FEATURE_LEN = 256  # kept for backwards compatibility
+  NAV_INSTRUCTION_LEN = 150  # kept for backwards compatibility
+  DRIVING_STYLE_LEN = 12  # kept for backwards compatibility
   LAT_PLANNER_STATE_LEN = 4
+
+  # 0.10.3: New model input constants
+  LATERAL_CONTROL_PARAMS_LEN = 2
+  PREV_DESIRED_CURV_LEN = 1
 
   # model outputs constants
   FCW_THRESHOLDS_5MS2 = np.array([.05, .05, .15, .15, .15], dtype=np.float32)
@@ -32,13 +41,17 @@ class ModelConstants:
   DISENGAGE_WIDTH = 5
   POSE_WIDTH = 6
   WIDE_FROM_DEVICE_WIDTH = 3
-  SIM_POSE_WIDTH = 6
+  SIM_POSE_WIDTH = 6  # kept for backwards compatibility
   LEAD_WIDTH = 4
   LANE_LINES_WIDTH = 2
   ROAD_EDGES_WIDTH = 2
   PLAN_WIDTH = 15
   DESIRE_PRED_WIDTH = 8
   LAT_PLANNER_SOLUTION_WIDTH = 4
+
+  # 0.10.3: New model output constants
+  DESIRED_CURV_WIDTH = 1
+  POLY_PATH_DEGREE = 4
 
   NUM_LANE_LINES = 4
   NUM_ROAD_EDGES = 2
@@ -69,7 +82,25 @@ class Plan:
 
 class Meta:
   ENGAGED = slice(0, 1)
+  # 0.10.3: Updated meta slices for new model output format
   # next 2, 4, 6, 8, 10 seconds
+  GAS_DISENGAGE = slice(1, 31, 6)
+  BRAKE_DISENGAGE = slice(2, 31, 6)
+  STEER_OVERRIDE = slice(3, 31, 6)
+  HARD_BRAKE_3 = slice(4, 31, 6)
+  HARD_BRAKE_4 = slice(5, 31, 6)
+  HARD_BRAKE_5 = slice(6, 31, 6)
+  # next 0, 2, 4, 6, 8, 10 seconds
+  GAS_PRESS = slice(31, 55, 4)
+  BRAKE_PRESS = slice(32, 55, 4)  # 0.10.3: new
+  LEFT_BLINKER = slice(33, 55, 4)
+  RIGHT_BLINKER = slice(34, 55, 4)
+
+
+# Backwards compatibility for 0.9.x style Meta slices
+class MetaLegacy:
+  """Legacy Meta slices for 0.9.x model compatibility."""
+  ENGAGED = slice(0, 1)
   GAS_DISENGAGE = slice(1, 36, 7)
   BRAKE_DISENGAGE = slice(2, 36, 7)
   STEER_OVERRIDE = slice(3, 36, 7)
@@ -77,6 +108,5 @@ class Meta:
   HARD_BRAKE_4 = slice(5, 36, 7)
   HARD_BRAKE_5 = slice(6, 36, 7)
   GAS_PRESS = slice(7, 36, 7)
-  # next 0, 2, 4, 6, 8, 10 seconds
   LEFT_BLINKER = slice(36, 48, 2)
   RIGHT_BLINKER = slice(37, 48, 2)

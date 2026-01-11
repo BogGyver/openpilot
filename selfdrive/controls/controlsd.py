@@ -66,8 +66,9 @@ class Controls:
     self.branch = get_short_branch("")
 
     # Setup sockets
+    # 0.10.3: Added 'selfdriveState' for forward compatibility
     self.pm = messaging.PubMaster(['sendcan', 'controlsState', 'carState',
-                                   'carControl', 'onroadEvents', 'carParams'])
+                                   'carControl', 'onroadEvents', 'carParams', 'selfdriveState'])
 
     self.sensor_packets = ["accelerometer", "gyroscope"]
     self.camera_packets = ["roadCameraState", "driverCameraState", "wideRoadCameraState"]
@@ -178,6 +179,7 @@ class Controls:
     self.desired_curvature = 0.0
     self.desired_curvature_rate = 0.0
     self.experimental_mode = False
+    self.personality = log.LongitudinalPersonality.standard
     self.v_cruise_helper = VCruiseHelper(self.CP)
     self.recalibrating_seen = False
 
@@ -833,6 +835,26 @@ class Controls:
 
     self.pm.send('controlsState', dat)
 
+    # selfdriveState (0.10.3 compatibility: mirrors controlsState fields)
+    ss_send = messaging.new_message('selfdriveState')
+    ss_send.valid = CS.canValid
+    selfdriveState = ss_send.selfdriveState
+    selfdriveState.enabled = self.enabled
+    selfdriveState.active = self.active
+    selfdriveState.state = self.state
+    selfdriveState.engageable = not self.events.contains(ET.NO_ENTRY)
+    if current_alert:
+      selfdriveState.alertText1 = current_alert.alert_text_1
+      selfdriveState.alertText2 = current_alert.alert_text_2
+      selfdriveState.alertSize = current_alert.alert_size
+      selfdriveState.alertStatus = current_alert.alert_status
+      selfdriveState.alertType = current_alert.alert_type
+      selfdriveState.alertSound = current_alert.audible_alert
+      selfdriveState.alertHudVisual = current_alert.visual_alert
+    selfdriveState.experimentalMode = self.experimental_mode
+    selfdriveState.personality = self.personality
+    self.pm.send('selfdriveState', ss_send)
+
     # carState
     car_events = self.events.to_msg()
     cs_send = messaging.new_message('carState')
@@ -879,6 +901,10 @@ class Controls:
     self.update_events(CS)
 
     self.experimental_mode = self.params.get_bool("ExperimentalMode") and self.CP.openpilotLongitudinalControl
+    try:
+      self.personality = int(self.params.get('LongitudinalPersonality'))
+    except (ValueError, TypeError):
+      self.personality = log.LongitudinalPersonality.standard
     # Logic to switch between experimental and chill modes
     # if (we have lead and above 18mph) or (speed above a set speed), we should be in chill mode
     # otherwise we should be in experimental mode
