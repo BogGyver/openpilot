@@ -3617,6 +3617,53 @@ const ::capnp::_::RawSchema s_f5a5e26c954e339e = {
 };
 #endif  // !CAPNP_LITE
 CAPNP_DEFINE_ENUM(AudibleAlert_f5a5e26c954e339e, f5a5e26c954e339e);
+static const ::capnp::_::AlignedData<33> b_d817d6655115ca85 = {
+  {   0,   0,   0,   0,   5,   0,   6,   0,
+    133, 202,  21,  81, 101, 214,  23, 216,
+     10,   0,   0,   0,   1,   0,   0,   0,
+    141, 139, 175,   8, 231, 241,  42, 142,
+      1,   0,   7,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     21,   0,   0,   0, 162,   0,   0,   0,
+     29,   0,   0,   0,   7,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     25,   0,   0,   0,  63,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     99,  97, 114,  46,  99,  97, 112, 110,
+    112,  58,  67,  97, 114,  79, 117, 116,
+    112, 117, 116,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   1,   0,   1,   0,
+      4,   0,   0,   0,   3,   0,   4,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   1,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     13,   0,   0,   0, 130,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     12,   0,   0,   0,   3,   0,   1,   0,
+     24,   0,   0,   0,   2,   0,   1,   0,
+     97,  99, 116, 117,  97, 116, 111, 114,
+    115,  79, 117, 116, 112, 117, 116,   0,
+     16,   0,   0,   0,   0,   0,   0,   0,
+     40,  40,  67,  25, 169, 117, 114, 233,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     16,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0, }
+};
+::capnp::word const* const bp_d817d6655115ca85 = b_d817d6655115ca85.words;
+#if !CAPNP_LITE
+static const ::capnp::_::RawSchema* const d_d817d6655115ca85[] = {
+  &s_e97275a919432828,
+};
+static const uint16_t m_d817d6655115ca85[] = {0};
+static const uint16_t i_d817d6655115ca85[] = {0};
+const ::capnp::_::RawSchema s_d817d6655115ca85 = {
+  0xd817d6655115ca85, b_d817d6655115ca85.words, 33, d_d817d6655115ca85, m_d817d6655115ca85,
+  1, 1, i_d817d6655115ca85, nullptr, nullptr, { &s_d817d6655115ca85, nullptr, nullptr, 0, 0, nullptr }
+};
+#endif  // !CAPNP_LITE
 static const ::capnp::_::AlignedData<1284> b_8c69372490aaa9da = {
   {   0,   0,   0,   0,   5,   0,   6,   0,
     218, 169, 170, 144,  36,  55, 105, 140,
@@ -6830,6 +6877,14 @@ constexpr uint16_t CarControl::HUDControl::_capnpPrivate::pointerCount;
 #if !CAPNP_LITE
 constexpr ::capnp::Kind CarControl::HUDControl::_capnpPrivate::kind;
 constexpr ::capnp::_::RawSchema const* CarControl::HUDControl::_capnpPrivate::schema;
+#endif  // !CAPNP_LITE
+
+// CarOutput
+constexpr uint16_t CarOutput::_capnpPrivate::dataWordSize;
+constexpr uint16_t CarOutput::_capnpPrivate::pointerCount;
+#if !CAPNP_LITE
+constexpr ::capnp::Kind CarOutput::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* CarOutput::_capnpPrivate::schema;
 #endif  // !CAPNP_LITE
 
 // CarParams

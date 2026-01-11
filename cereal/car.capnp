@@ -442,6 +442,11 @@ struct CarControl {
   pitchDEPRECATED @9 :Float32;
 }
 
+# 0.10.3: New car output struct
+struct CarOutput {
+  actuatorsOutput @0 :CarControl.Actuators;
+}
+
 # ****** car param ******
 
 struct CarParams {
